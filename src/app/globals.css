@@ -1,0 +1,1011 @@
+/* src/app/globals.css */
+@import "tailwindcss";
+
+/* Make Tailwind `dark:` follow the `html.dark` class toggled by our theme provider. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Register official plugins in CSS (v4) */
+@plugin "@tailwindcss/forms" {
+  strategy: "class";
+}
+
+@plugin "@tailwindcss/container-queries";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Platform UI scale: media queries match the previous body-zoom tier values
+   (0.80 / 0.82 / 0.86 / 0.94 / 1.0) so rem-based tokens produce pixel-identical
+   layout to the legacy CSS-zoom system. */
+html {
+  font-size: 12.8px;
+}
+@media (min-width: 1800px) {
+  html {
+    font-size: 13.12px;
+  }
+}
+@media (min-width: 2000px) {
+  html {
+    font-size: 13.76px;
+  }
+}
+@media (min-width: 2800px) {
+  html {
+    font-size: 15.04px;
+  }
+}
+@media (min-width: 3800px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* Shell opt-out routes keep the historical 16px rem baseline at the root. */
+html[data-platform-font-size-opt-out="true"] {
+  font-size: 16px;
+}
+
+/* Light mode defaults */
+:root {
+  --background: #ffffff;
+  --foreground: rgba(17, 24, 39, 0.82);
+  --primary: #c41e3a;
+  --text-on-brand-red: rgba(255, 255, 255, 0.82);
+  --text-on-brand-red-hover: rgba(255, 255, 255, 0.92);
+  --text-on-brand-red-disabled: rgba(255, 255, 255, 0.56);
+  --text-on-dark-primary-soft: rgba(255, 255, 255, 0.82);
+  --text-on-dark-secondary: rgba(255, 255, 255, 0.62);
+  --text-on-dark-tertiary: rgba(255, 255, 255, 0.38);
+  --text-on-dark-hover: rgba(255, 255, 255, 0.88);
+  --text-on-light-primary-soft: rgba(17, 24, 39, 0.82);
+  --text-on-light-secondary: rgba(17, 24, 39, 0.62);
+  --text-on-light-tertiary: rgba(17, 24, 39, 0.38);
+  --text-on-light-hover: rgba(17, 24, 39, 0.88);
+  --select-button-svg: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724px%27 height=%2724px%27 fill=%27rgb(157,171,185)%27 viewBox=%270 0 256 256%27%3e%3cpath d=%27M181.66,170.34a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-48-48a8,8,0,0,1,11.32-11.32L128,212.69l42.34-42-35A8,8,0,0,1,181.66,170.34Zm-96-84.68L128,43.31l42.34,42.35a8,8,0,0,0,11.32-11.32l-48-48a8,8,0,0,0-11.32,0l-48,48A8,8,0,0,0,85.66,85.66Z%27%3e%3c/path%3e%3c/svg%3e");
+  --platform-status-dock-height: 2.375rem;
+  --platform-status-dock-height-safe: calc(
+    var(--platform-status-dock-height) +
+    env(safe-area-inset-bottom)
+  );
+  --app-page-max-width: clamp(85rem, 86vw, 117.5rem);
+  --app-page-padding-x: 1.5rem;
+  --app-page-padding-y: 1rem;
+  --app-page-section-gap: 0.75rem;
+  --app-header-toolbar-height: 4.5rem;
+  --app-header-toolbar-padding-x: 1.5rem;
+  --app-header-toolbar-gap: 0.75rem;
+  --app-header-nav-gap: 1.25rem;
+  --app-header-nav-margin-left: 1.25rem;
+  --app-header-nav-font-size: 1rem;
+  --app-header-control-gap: 0.875rem;
+  --app-header-control-height: 2.875rem;
+  --app-header-control-height-lg: 3.125rem;
+  --app-header-control-radius: 1.125rem;
+  --app-header-icon-button-size: 2.875rem;
+  --app-header-menu-button-size: 3.125rem;
+  --app-header-avatar-size: 2.875rem;
+  --app-header-search-min-width: 16.25rem;
+  --app-header-search-max-width: 22.5rem;
+  --app-header-search-width: clamp(16.25rem, 26vw, 22.5rem);
+  --app-header-search-padding-x: 0.875rem;
+  --app-header-search-font-size: 0.875rem;
+  --app-header-shortcut-font-size: 0.75rem;
+  --app-header-badge-font-size: 0.75rem;
+  --app-header-chip-font-size: 0.875rem;
+  --app-header-icon-size: 1.375rem;
+  --app-header-small-icon-size: 1.25rem;
+  --app-filter-chip-height: 2rem;
+  --app-filter-chip-padding-x: 0.625rem;
+  --app-filter-chip-font-size: 0.8125rem;
+  --app-filter-chip-radius: 0.5rem;
+  --app-filter-chip-gap: 0.375rem;
+  --app-filter-divider-height: 1.375rem;
+  --app-table-header-font-size: 0.8125rem;
+  --app-table-body-font-size: 0.6875rem;
+  --app-table-secondary-font-size: 0.625rem;
+  --app-table-row-height: 2.6875rem;
+  --app-table-cell-padding-x: 1.25rem;
+  --app-table-cell-padding-x-compact: 0.5rem;
+  --app-table-cell-padding-x-chart: 0.75rem;
+  --app-market-thumbnail-size: 1.75rem;
+  --app-market-thumbnail-size-card: 2.5rem;
+  --app-market-thumbnail-radius: 0.5rem;
+  --app-market-thumbnail-radius-card: 0.625rem;
+  --app-market-title-font-size: 0.8125rem;
+  --app-market-subtitle-font-size: 0.625rem;
+  --app-market-card-padding-x: 1rem;
+  --app-market-card-padding-y: 1rem;
+  --app-market-card-radius: 1rem;
+  --app-market-card-action-font-size: 0.6875rem;
+  --app-market-card-metric-font-size: 0.75rem;
+  --app-market-card-meta-font-size: 0.6875rem;
+  --app-market-card-expand-font-size: 0.75rem;
+  --trade-detail-workspace-max-width: none;
+  --trade-detail-left-rail-width: clamp(23.75rem, 21vw, 27.5rem);
+  --trade-detail-right-rail-width: clamp(23.75rem, 21vw, 27.5rem);
+  --trade-detail-orderbook-width: clamp(16.25rem, 17vw, 20rem);
+  --trade-detail-panel-gap: 0.75rem;
+}
+
+.trade-detail-page-shell {
+  --app-table-row-height: 2.75rem;
+  --app-market-thumbnail-size: 1.625rem;
+  --app-filter-chip-height: 1.9375rem;
+}
+
+@keyframes trade-row-flash {
+  0% {
+    background-color: rgba(16, 185, 129, 0.2);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.trade-feed-row-flash {
+  animation: trade-row-flash 1.2s ease-out 1;
+}
+
+.dark .trade-feed-row-flash {
+  animation-name: trade-row-flash-dark;
+}
+
+@keyframes trade-row-flash-dark {
+  0% {
+    background-color: rgba(52, 211, 153, 0.24);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1439.95px) {
+  :root {
+    --app-page-padding-x: 1.25rem;
+    --app-page-padding-y: 0.875rem;
+    --app-page-section-gap: 0.625rem;
+    --app-header-toolbar-height: 4.25rem;
+    --app-header-toolbar-padding-x: 1.125rem;
+    --app-header-toolbar-gap: 0.625rem;
+    --app-header-nav-gap: 0.875rem;
+    --app-header-nav-margin-left: 0.875rem;
+    --app-header-nav-font-size: 0.875rem;
+    --app-header-control-gap: 0.625rem;
+    --app-header-control-height: 2.625rem;
+    --app-header-control-height-lg: 2.875rem;
+    --app-header-control-radius: 0.9375rem;
+    --app-header-icon-button-size: 2.625rem;
+    --app-header-menu-button-size: 2.875rem;
+    --app-header-avatar-size: 2.625rem;
+    --app-header-search-min-width: 13rem;
+    --app-header-search-max-width: 15.75rem;
+    --app-header-search-width: clamp(13rem, 21vw, 15.75rem);
+    --app-header-search-padding-x: 0.75rem;
+    --app-header-search-font-size: 0.8125rem;
+    --app-header-shortcut-font-size: 0.6875rem;
+    --app-header-badge-font-size: 0.6875rem;
+    --app-header-chip-font-size: 0.75rem;
+    --app-header-icon-size: 1.25rem;
+    --app-header-small-icon-size: 1.125rem;
+    --app-filter-chip-height: 1.875rem;
+    --app-filter-chip-padding-x: 0.5rem;
+    --app-filter-chip-font-size: 0.75rem;
+    --app-filter-chip-gap: 0.3125rem;
+    --app-filter-divider-height: 1.125rem;
+    --app-table-header-font-size: 0.75rem;
+    --app-table-body-font-size: 0.625rem;
+    --app-table-secondary-font-size: 0.5625rem;
+    --app-table-row-height: 2.5rem;
+    --app-table-cell-padding-x: 1rem;
+    --app-table-cell-padding-x-compact: 0.375rem;
+    --app-table-cell-padding-x-chart: 0.5625rem;
+    --app-market-thumbnail-size: 1.5rem;
+    --app-market-thumbnail-size-card: 2.125rem;
+    --app-market-thumbnail-radius: 0.4375rem;
+    --app-market-thumbnail-radius-card: 0.5625rem;
+    --app-market-title-font-size: 0.75rem;
+    --app-market-subtitle-font-size: 0.5625rem;
+    --app-market-card-padding-x: 0.875rem;
+    --app-market-card-padding-y: 0.875rem;
+    --app-market-card-radius: 0.875rem;
+    --app-market-card-action-font-size: 0.625rem;
+    --app-market-card-metric-font-size: 0.6875rem;
+    --app-market-card-meta-font-size: 0.625rem;
+    --app-market-card-expand-font-size: 0.6875rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --app-page-padding-x: 1.375rem;
+    --app-page-padding-y: 0.875rem;
+    --app-page-section-gap: 0.625rem;
+    --app-header-toolbar-height: 4.375rem;
+    --app-header-toolbar-padding-x: 1.375rem;
+    --app-header-toolbar-gap: 0.6875rem;
+    --app-header-nav-gap: 1.125rem;
+    --app-header-nav-margin-left: 1.125rem;
+    --app-header-nav-font-size: 0.9375rem;
+    --app-header-control-gap: 0.75rem;
+    --app-header-control-height: 2.75rem;
+    --app-header-control-height-lg: 3rem;
+    --app-header-control-radius: 1rem;
+    --app-header-icon-button-size: 2.75rem;
+    --app-header-menu-button-size: 3rem;
+    --app-header-avatar-size: 2.75rem;
+    --app-header-search-min-width: 15rem;
+    --app-header-search-max-width: 20.75rem;
+    --app-header-search-width: clamp(15rem, 24vw, 20.75rem);
+    --app-header-search-padding-x: 0.8125rem;
+    --app-header-search-font-size: 0.8125rem;
+    --app-header-shortcut-font-size: 0.6875rem;
+    --app-header-badge-font-size: 0.6875rem;
+    --app-header-chip-font-size: 0.8125rem;
+    --app-header-icon-size: 1.3125rem;
+    --app-header-small-icon-size: 1.1875rem;
+    --app-filter-chip-height: 1.875rem;
+    --app-filter-chip-padding-x: 0.5625rem;
+    --app-filter-chip-font-size: 0.75rem;
+    --app-filter-chip-gap: 0.3125rem;
+    --app-filter-divider-height: 1.25rem;
+    --app-table-header-font-size: 0.75rem;
+    --app-table-body-font-size: 0.625rem;
+    --app-table-secondary-font-size: 0.5625rem;
+    --app-table-row-height: 2.5rem;
+    --app-table-cell-padding-x: 1.125rem;
+    --app-table-cell-padding-x-compact: 0.4375rem;
+    --app-table-cell-padding-x-chart: 0.625rem;
+    --app-market-thumbnail-size: 1.5rem;
+    --app-market-thumbnail-size-card: 2.125rem;
+    --app-market-thumbnail-radius: 0.4375rem;
+    --app-market-thumbnail-radius-card: 0.5625rem;
+    --app-market-title-font-size: 0.75rem;
+    --app-market-subtitle-font-size: 0.5625rem;
+    --app-market-card-padding-x: 0.875rem;
+    --app-market-card-padding-y: 0.875rem;
+    --app-market-card-radius: 0.875rem;
+    --app-market-card-action-font-size: 0.625rem;
+    --app-market-card-metric-font-size: 0.6875rem;
+    --app-market-card-meta-font-size: 0.625rem;
+    --app-market-card-expand-font-size: 0.6875rem;
+  }
+}
+
+@media (min-width: 1800px) {
+  :root {
+    --app-page-padding-x: 1.25rem;
+    --app-page-padding-y: 0.75rem;
+    --app-page-section-gap: 0.5rem;
+    --app-header-toolbar-height: 4.25rem;
+    --app-header-toolbar-padding-x: 1.25rem;
+    --app-header-toolbar-gap: 0.625rem;
+    --app-header-nav-gap: 1rem;
+    --app-header-nav-margin-left: 1rem;
+    --app-header-nav-font-size: 0.875rem;
+    --app-header-control-gap: 0.6875rem;
+    --app-header-control-height: 2.625rem;
+    --app-header-control-height-lg: 2.875rem;
+    --app-header-control-radius: 0.9375rem;
+    --app-header-icon-button-size: 2.625rem;
+    --app-header-menu-button-size: 2.875rem;
+    --app-header-avatar-size: 2.625rem;
+    --app-header-search-min-width: 14rem;
+    --app-header-search-max-width: 19rem;
+    --app-header-search-width: clamp(14rem, 22vw, 19rem);
+    --app-header-search-padding-x: 0.75rem;
+    --app-header-search-font-size: 0.75rem;
+    --app-header-shortcut-font-size: 0.625rem;
+    --app-header-badge-font-size: 0.6875rem;
+    --app-header-chip-font-size: 0.75rem;
+    --app-header-icon-size: 1.25rem;
+    --app-header-small-icon-size: 1.125rem;
+    --app-filter-chip-height: 1.75rem;
+    --app-filter-chip-padding-x: 0.5rem;
+    --app-filter-chip-font-size: 0.6875rem;
+    --app-filter-chip-gap: 0.25rem;
+    --app-filter-divider-height: 1.125rem;
+    --app-table-header-font-size: 0.6875rem;
+    --app-table-body-font-size: 0.625rem;
+    --app-table-secondary-font-size: 0.5625rem;
+    --app-table-row-height: 2.375rem;
+    --app-table-cell-padding-x: 1rem;
+    --app-table-cell-padding-x-compact: 0.375rem;
+    --app-table-cell-padding-x-chart: 0.5rem;
+    --app-market-thumbnail-size: 1.375rem;
+    --app-market-thumbnail-size-card: 1.875rem;
+    --app-market-thumbnail-radius: 0.375rem;
+    --app-market-thumbnail-radius-card: 0.5rem;
+    --app-market-title-font-size: 0.6875rem;
+    --app-market-subtitle-font-size: 0.5625rem;
+    --app-market-card-padding-x: 0.75rem;
+    --app-market-card-padding-y: 0.75rem;
+    --app-market-card-radius: 0.75rem;
+    --app-market-card-action-font-size: 0.5625rem;
+    --app-market-card-metric-font-size: 0.625rem;
+    --app-market-card-meta-font-size: 0.5625rem;
+    --app-market-card-expand-font-size: 0.625rem;
+  }
+
+  .trade-detail-page-shell {
+    --app-table-row-height: 2.75rem;
+    --app-market-thumbnail-size: 1.625rem;
+  }
+}
+
+/* Dark mode overrides — updated to match Figma (#101010 darker bg) */
+html.dark {
+  --background: #101010;
+  --foreground: rgba(255, 255, 255, 0.92);
+  --primary: #c41e3a;
+  --text-on-brand-red: rgba(255, 255, 255, 0.92);
+  --text-on-brand-red-hover: rgba(255, 255, 255, 0.96);
+  --text-on-brand-red-disabled: rgba(255, 255, 255, 0.56);
+  --text-on-dark-primary-soft: rgba(255, 255, 255, 0.92);
+  --text-on-dark-secondary: rgba(255, 255, 255, 0.62);
+  --text-on-dark-tertiary: rgba(255, 255, 255, 0.38);
+  --text-on-dark-hover: rgba(255, 255, 255, 0.94);
+  --text-on-light-primary-soft: rgba(255, 255, 255, 0.92);
+  --text-on-light-secondary: rgba(255, 255, 255, 0.62);
+  --text-on-light-tertiary: rgba(255, 255, 255, 0.38);
+  --text-on-light-hover: rgba(255, 255, 255, 0.94);
+  --card-fill: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(255, 255, 255, 0.01) 100%
+  );
+  /* Border gradient: brighter on the right edge to match Figma right-side shine */
+  --card-border-gradient: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.13) 100%
+  );
+}
+
+/* Removed: html.dark .MuiBox-root { background-color: transparent; }
+   This was forcing ALL MUI Box backgrounds to transparent in dark mode,
+   breaking modals and any Box that needs an opaque background. */
+
+/* Base resets */
+html,
+body,
+#__next {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  box-sizing: border-box;
+  scrollbar-gutter: stable;
+  font-family: var(--font-sans);
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-sans);
+}
+
+body {
+  color: var(--foreground);
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-mono);
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: border-box;
+}
+
+/* Trade panel slider — filled track + thumb styling */
+.trade-slider {
+  --slider-pct: 0%;
+  --slider-track-height: 6px;
+  --slider-thumb-size: 18px;
+  --slider-thumb-scale: 1;
+  --slider-thumb-bg: #ffffff;
+  --slider-thumb-border: #c41e3a;
+  --slider-thumb-ring: rgba(196, 30, 58, 0.1);
+  --slider-thumb-glow: rgba(196, 30, 58, 0.06);
+  --slider-thumb-offset-x: 0px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  border: none;
+  outline: none;
+  height: var(--slider-thumb-size);
+  margin: 0;
+  padding: 0;
+}
+.trade-slider--compact {
+  --slider-track-height: 5px;
+  --slider-thumb-size: 16px;
+}
+html.dark .trade-slider {
+  --slider-thumb-bg: #111214;
+}
+
+/* WebKit slider track */
+.trade-slider::-webkit-slider-runnable-track {
+  height: var(--slider-track-height);
+  border-radius: 9999px;
+  background: transparent;
+}
+
+/* WebKit slider thumb */
+.trade-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--slider-thumb-size);
+  height: var(--slider-thumb-size);
+  border-radius: 50%;
+  background: var(--slider-thumb-bg);
+  cursor: pointer;
+  border: 2px solid var(--slider-thumb-border);
+  box-shadow:
+    0 0 0 1px var(--slider-thumb-ring),
+    0 0 10px 0 var(--slider-thumb-glow);
+  margin-top: calc((var(--slider-track-height) - var(--slider-thumb-size)) / 2);
+  transform: translateX(var(--slider-thumb-offset-x))
+    scale(var(--slider-thumb-scale));
+  transition:
+    box-shadow 120ms ease,
+    transform 120ms ease,
+    border-color 120ms ease;
+}
+
+/* Firefox slider track */
+.trade-slider::-moz-range-track {
+  height: var(--slider-track-height);
+  border-radius: 9999px;
+  background: transparent;
+  border: none;
+}
+
+/* Firefox slider thumb */
+.trade-slider::-moz-range-thumb {
+  width: var(--slider-thumb-size);
+  height: var(--slider-thumb-size);
+  border-radius: 50%;
+  background: var(--slider-thumb-bg);
+  cursor: pointer;
+  border: 2px solid var(--slider-thumb-border);
+  box-shadow:
+    0 0 0 1px var(--slider-thumb-ring),
+    0 0 10px 0 var(--slider-thumb-glow);
+  transform: translateX(var(--slider-thumb-offset-x))
+    scale(var(--slider-thumb-scale));
+  transition:
+    box-shadow 120ms ease,
+    transform 120ms ease,
+    border-color 120ms ease;
+}
+.trade-slider:disabled::-webkit-slider-thumb {
+  background: #6b7280;
+  border-color: #94a3b8;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.trade-slider:disabled::-moz-range-thumb {
+  background: #6b7280;
+  border-color: #94a3b8;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.trade-slider:hover::-webkit-slider-thumb,
+.trade-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--slider-thumb-border) 18%, transparent),
+    0 0 12px 1px var(--slider-thumb-glow);
+}
+.trade-slider:hover::-moz-range-thumb,
+.trade-slider:focus-visible::-moz-range-thumb {
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--slider-thumb-border) 18%, transparent),
+    0 0 12px 1px var(--slider-thumb-glow);
+}
+.trade-slider--dragging,
+.trade-slider--dragging::-webkit-slider-thumb,
+.trade-slider--dragging::-moz-range-thumb {
+  cursor: grabbing;
+}
+.trade-slider--dragging::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--slider-thumb-border) 28%, transparent),
+    0 0 24px 5px var(--slider-thumb-glow);
+}
+.trade-slider--dragging::-moz-range-thumb {
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--slider-thumb-border) 28%, transparent),
+    0 0 24px 5px var(--slider-thumb-glow);
+}
+
+/* Select arrow styling */
+select.form-input {
+  background-image: var(--select-button-svg) !important;
+  background-repeat: no-repeat !important;
+  background-position: right 14px center !important;
+  background-size: 18px !important;
+  padding-right: 44px !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+
+/* Global scrollbar: hidden by default while preserving scroll behavior */
+html,
+body,
+* {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: transparent !important;
+  border-radius: 0 !important;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent !important;
+}
+
+html.dark body {
+  background-color: var(--background) !important;
+}
+
+:is(
+    [class~="bg-[#c41e3a]"][class~="text-white"],
+    [class~="bg-[#C41E3A]"][class~="text-white"],
+    [class~="dark:bg-[#C62828]"][class~="text-white"],
+    [class*="bg-[rgba(196,30,58"][class~="text-white"]
+  ) {
+  color: var(--text-on-brand-red) !important;
+}
+
+:is(
+    [class~="bg-[#c41e3a]"][class~="text-white"],
+    [class~="bg-[#C41E3A]"][class~="text-white"],
+    [class~="dark:bg-[#C62828]"][class~="text-white"],
+    [class*="bg-[rgba(196,30,58"][class~="text-white"]
+  ):hover {
+  color: var(--text-on-brand-red-hover) !important;
+}
+
+:is(
+    [class~="bg-[#c41e3a]"][class~="text-white"],
+    [class~="bg-[#C41E3A]"][class~="text-white"],
+    [class~="dark:bg-[#C62828]"][class~="text-white"],
+    [class*="bg-[rgba(196,30,58"][class~="text-white"]
+  ):disabled,
+:is(
+    [class~="bg-[#c41e3a]"][class~="text-white"],
+    [class~="bg-[#C41E3A]"][class~="text-white"],
+    [class~="dark:bg-[#C62828]"][class~="text-white"],
+    [class*="bg-[rgba(196,30,58"][class~="text-white"]
+  )[aria-disabled="true"] {
+  color: var(--text-on-brand-red-disabled) !important;
+}
+
+:is(
+    [class~="bg-[#c41e3a]"][class~="text-white"],
+    [class~="bg-[#C41E3A]"][class~="text-white"],
+    [class~="dark:bg-[#C62828]"][class~="text-white"],
+    [class*="bg-[rgba(196,30,58"][class~="text-white"]
+  )
+  [class*="fill-white"] {
+  fill: currentColor !important;
+}
+
+:is(
+    [class~="bg-[#c41e3a]"][class~="text-white"],
+    [class~="bg-[#C41E3A]"][class~="text-white"],
+    [class~="dark:bg-[#C62828]"][class~="text-white"],
+    [class*="bg-[rgba(196,30,58"][class~="text-white"]
+  )
+  svg {
+  color: inherit;
+}
+
+html.dark [class~="dark:text-white"] {
+  color: var(--text-on-dark-primary-soft) !important;
+}
+
+html.dark [class~="dark:text-white/90"] {
+  color: var(--text-on-dark-primary-soft) !important;
+}
+
+html.dark [class~="dark:text-white/80"],
+html.dark [class~="dark:text-white/78"],
+html.dark [class~="dark:text-white/72"],
+html.dark [class~="text-white/80"],
+html.dark [class~="text-white/78"],
+html.dark [class~="text-white/72"] {
+  color: var(--text-on-dark-secondary) !important;
+}
+
+html.dark [class~="dark:text-white/60"],
+html.dark [class~="dark:text-white/54"],
+html.dark [class~="dark:text-white/52"],
+html.dark [class~="dark:text-white/50"],
+html.dark [class~="dark:text-white/42"],
+html.dark [class~="dark:text-white/40"],
+html.dark [class~="text-white/60"],
+html.dark [class~="text-white/54"],
+html.dark [class~="text-white/52"],
+html.dark [class~="text-white/50"],
+html.dark [class~="text-white/42"],
+html.dark [class~="text-white/40"] {
+  color: var(--text-on-dark-tertiary) !important;
+}
+
+html.dark [class~="dark:hover:text-white"]:hover,
+html.dark [class~="hover:text-white"]:hover {
+  color: var(--text-on-dark-hover) !important;
+}
+
+:is(
+    [class~="text-black"],
+    [class~="text-white"],
+    [class*="text-black/"],
+    [class*="text-white/"],
+    [class~="text-gray-950"],
+    [class~="text-gray-900"],
+    [class~="text-gray-800"],
+    [class~="text-gray-700"],
+    [class~="text-gray-600"],
+    [class~="text-gray-500"],
+    [class~="text-gray-400"],
+    [class~="text-gray-300"],
+    [class*="text-gray-"],
+    [class*="text-slate-"],
+    [class*="text-zinc-"],
+    [class*="text-neutral-"],
+    [class*="text-\\[\\#111111\\]"],
+    [class*="text-\\[\\#111827\\]"],
+    [class*="text-\\[\\#000000\\]"]
+  ) {
+  color: var(--text-on-light-primary-soft) !important;
+}
+
+:is(
+    [class~="hover:text-black"],
+    [class~="hover:text-white"],
+    [class*="hover:text-black/"],
+    [class*="hover:text-white/"],
+    [class~="hover:text-gray-950"],
+    [class~="hover:text-gray-900"],
+    [class~="hover:text-gray-800"],
+    [class~="hover:text-gray-700"],
+    [class~="hover:text-gray-600"],
+    [class~="hover:text-gray-500"],
+    [class~="hover:text-gray-400"],
+    [class~="hover:text-gray-300"],
+    [class*="hover:text-gray-"],
+    [class*="hover:text-slate-"],
+    [class*="hover:text-zinc-"],
+    [class*="hover:text-neutral-"]
+  ):hover {
+  color: var(--text-on-light-hover) !important;
+}
+
+:is(
+    [class~="placeholder:text-black"],
+    [class~="placeholder:text-white"],
+    [class~="placeholder:text-gray-950"],
+    [class~="placeholder:text-gray-900"],
+    [class~="placeholder:text-gray-800"],
+    [class~="placeholder:text-gray-700"],
+    [class~="placeholder:text-gray-600"],
+    [class~="placeholder:text-gray-500"],
+    [class~="placeholder:text-gray-400"],
+    [class~="placeholder:text-gray-300"]
+  )::placeholder {
+  color: var(--text-on-light-secondary) !important;
+}
+
+html.dark
+  :is(
+    [class*="dark:text-white"],
+    [class~="dark:text-gray-950"],
+    [class~="dark:text-gray-900"],
+    [class~="dark:text-gray-800"],
+    [class~="dark:text-gray-700"],
+    [class~="dark:text-gray-600"],
+    [class~="dark:text-gray-500"],
+    [class~="dark:text-gray-400"],
+    [class~="dark:text-gray-300"],
+    [class~="dark:text-gray-200"],
+    [class*="dark:text-gray-"],
+    [class*="dark:text-slate-"],
+    [class*="dark:text-zinc-"],
+    [class*="dark:text-neutral-"],
+    [class*="dark:text-\\[\\#e6edf3\\]"],
+    [class*="dark:text-\\[\\#cfdbe6\\]"],
+    [class*="dark:text-\\[\\#c9d1d9\\]"],
+    [class*="dark:text-\\[\\#6b7280\\]"],
+    [class*="dark:text-\\[\\#3a4a5a\\]"],
+    [class*="dark:text-\\[\\#2a3a48\\]"]
+  ) {
+  color: var(--text-on-dark-primary-soft) !important;
+}
+
+html.dark
+  :is(
+    [class*="dark:hover:text-white"],
+    [class~="dark:hover:text-gray-950"],
+    [class~="dark:hover:text-gray-900"],
+    [class~="dark:hover:text-gray-800"],
+    [class~="dark:hover:text-gray-700"],
+    [class~="dark:hover:text-gray-600"],
+    [class~="dark:hover:text-gray-500"],
+    [class~="dark:hover:text-gray-400"],
+    [class~="dark:hover:text-gray-300"],
+    [class~="dark:hover:text-gray-200"],
+    [class*="dark:hover:text-gray-"],
+    [class*="dark:hover:text-slate-"],
+    [class*="dark:hover:text-zinc-"],
+    [class*="dark:hover:text-neutral-"],
+    [class*="dark:hover:text-\\[\\#e6edf3\\]"],
+    [class*="dark:hover:text-\\[\\#cfdbe6\\]"],
+    [class*="dark:hover:text-\\[\\#c9d1d9\\]"]
+  ):hover {
+  color: var(--text-on-dark-hover) !important;
+}
+
+:is(
+    [class*="text-green-"],
+    [class*="text-emerald-"],
+    [class*="text-lime-"],
+    [class*="text-red-"],
+    [class*="text-rose-"],
+    [class*="text-orange-"],
+    [class*="text-amber-"],
+    [class*="text-yellow-"],
+    [class*="text-blue-"],
+    [class*="text-cyan-"],
+    [class*="text-sky-"],
+    [class*="text-indigo-"],
+    [class*="text-violet-"],
+    [class*="text-fuchsia-"],
+    [class*="text-teal-"],
+    [class*="text-success"],
+    [class*="text-error"],
+    [class*="text-warning"],
+    [class*="text-info"]
+  ) {
+  text-shadow: none !important;
+}
+
+:is(
+    .MuiBadge-badge,
+    .MuiAlert-root,
+    .MuiSvgIcon-root,
+    .MuiTypography-colorError,
+    .MuiTypography-colorSuccess,
+    .MuiTypography-colorInfo,
+    .MuiTypography-colorWarning,
+    .MuiButton-colorError,
+    .MuiButton-colorSuccess,
+    .MuiButton-colorInfo,
+    .MuiButton-colorWarning,
+    .MuiChip-colorError,
+    .MuiChip-colorSuccess,
+    .MuiChip-colorInfo,
+    .MuiChip-colorWarning
+  ) {
+  text-shadow: none !important;
+}
+
+html.dark
+  :is(
+    [class~="dark:placeholder:text-gray-500"],
+    [class~="dark:placeholder:text-gray-400"],
+    [class~="dark:placeholder:text-gray-300"],
+    [class*="dark:placeholder:text-\\[\\#2a3a48\\]"]
+  )::placeholder {
+  color: var(--text-on-dark-secondary) !important;
+}
+
+[class~="font-semibold"] {
+  font-weight: 500 !important;
+}
+
+[class~="font-bold"] {
+  font-weight: 600 !important;
+}
+
+[class~="font-extrabold"],
+[class~="font-black"] {
+  font-weight: 650 !important;
+}
+
+/* Completely hide scrollbars while keeping scroll functionality */
+.scrollbar-hidden {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Helper: allow specific tooltip wrappers to be layout-neutral */
+.tooltip-wrapper-contents {
+  display: contents;
+}
+
+/* Override MUI Button default uppercase behavior globally */
+.MuiButton-root {
+  text-transform: none !important;
+}
+
+/* ── Gradient border card (Figma glass-morphism volume card) ──
+   Uses mask-composite: exclude to punch out the inner area,
+   leaving only the border visible as a gradient. */
+.gradient-border-card {
+  position: relative;
+  overflow: hidden;
+}
+.gradient-border-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--card-border-gradient, transparent);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+/* Subtle inner shine on the right side of the card (dark mode only, matches Figma) */
+.gradient-border-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 40%;
+  background: radial-gradient(
+    ellipse at right center,
+    rgba(255, 255, 255, 0.03) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Live filter dot: green in light mode, red in dark mode per Figma */
+.live-filter-dot {
+  background-color: #00c853;
+  box-shadow: 0 0 8px rgba(0, 200, 83, 0.4);
+}
+html.dark .live-filter-dot {
+  background-color: #c41e3a;
+  box-shadow: 0 0 8px rgba(196, 30, 58, 0.4);
+}
+
+/* Fade-in + slight slide for the market description preview panel. */
+@keyframes descFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Orderbook row flash animations on data change */
+@keyframes ob-flash-green {
+  0% {
+    background-color: rgba(16, 185, 129, 0.35);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+@keyframes ob-flash-red {
+  0% {
+    background-color: rgba(244, 63, 94, 0.35);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+.animate-ob-flash-green {
+  animation: ob-flash-green 600ms ease-out forwards;
+}
+.animate-ob-flash-red {
+  animation: ob-flash-red 600ms ease-out forwards;
+}
+
+/* Pulse animation used by live market status dots. */
+@keyframes live-filter-dot-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.72;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes wallet-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Predictefy branded loader (see components/shared/SolfaLoader) */
+@keyframes predictefy-loader-build {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scaleY(0.4);
+  }
+  18%,
+  62% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+  82%,
+  100% {
+    opacity: 0;
+    transform: translateY(-6px) scaleY(0.9);
+  }
+}
+.predictefy-loader-layer {
+  transform-origin: 50% 100%;
+  opacity: 0;
+  animation: predictefy-loader-build 2.2s cubic-bezier(0.2, 0.8, 0.2, 1)
+    infinite;
+  /* Promote to its own compositor layer so the build animation keeps
+     running while the main thread is busy (table data processing). */
+  will-change: transform, opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+  .predictefy-loader-layer {
+    animation: none;
+    opacity: 1;
+  }
+}
